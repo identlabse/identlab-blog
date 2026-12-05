@@ -1,0 +1,35 @@
+# ---- Hugo build output (regenerated, never commit) ----
+/public/
+/resources/_gen/
+.hugo_build.lock
+hugo_stats.json
+
+# ---- Local dev container (lives in the PRIVATE identlab-ops repo) ----
+# You copy deploy/devcontainer into site/ as .devcontainer to use it locally.
+# It must never land in this PUBLIC repo, so ignore the whole folder.
+.devcontainer/
+devcontainer.env
+
+# ---- Safety net: never commit secrets, keys, or personal data ----
+.env
+.env.*
+*.pem
+*.key
+*.pub
+id_rsa
+id_dsa
+id_ecdsa
+id_ed25519
+# A writeup asset that legitimately needs one of the above names must be
+# force-added:  git add -f content/.../example.pub
+
+# ---- Editor / OS noise ----
+.vscode/
+.idea/
+*.swp
+*~
+.DS_Store
+Thumbs.db
+
+# ---- Node (only if you build theme CSS locally) ----
+node_modules/

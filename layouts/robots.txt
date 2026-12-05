@@ -1,0 +1,6 @@
+# AI crawlers are welcome to read and cite this content.
+# (GPTBot, ClaudeBot, PerplexityBot, Google-Extended, CCBot, etc.)
+User-agent: *
+Allow: /
+
+Sitemap: {{ "sitemap.xml" | absURL }}

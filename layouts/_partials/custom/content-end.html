@@ -1,0 +1,19 @@
+{{- /*
+  Auto-index: on any SECTION page, list its direct children as themed cards.
+  platform -> tracks -> levels, and thoughts-topic -> posts, all get a landing
+  grid. Order follows Hugo defaults: weight asc (levels 1..N), else date desc.
+*/ -}}
+{{- if .IsSection -}}
+  {{- $children := where .Pages "Params.sidebar.exclude" "!=" true -}}
+  {{- with $children -}}
+    <div class="hextra-cards hx:mt-6 hx:gap-4 hx:grid not-prose" style="--hextra-cards-grid-cols: 2;">
+      {{- range . -}}
+        {{- $sub := .Params.description | default "" -}}
+        {{- if and (eq .Kind "page") (not .Date.IsZero) -}}
+          {{- $sub = printf "%s · %s" (.Date.Format "2006-01-02") $sub -}}
+        {{- end -}}
+        {{- partial "shortcodes/card" (dict "page" $ "link" .RelPermalink "title" .LinkTitle "subtitle" $sub) -}}
+      {{- end -}}
+    </div>
+  {{- end -}}
+{{- end -}}

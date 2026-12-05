@@ -1,0 +1,240 @@
+# =====================================================================
+#  identlab.se — Hugo configuration (Hextra theme, vendored into the repo)
+# =====================================================================
+baseURL: "https://identlab.se/"
+title: "identlab"
+theme: hextra
+locale: en
+
+# All post dates are interpreted in Stockholm time. Write front-matter dates
+# WITHOUT an offset (e.g. `date: 2026-09-14 22:15:25`) and Hugo fills in the
+# correct +0200 (summer) / +0100 (winter) automatically. Writing the explicit
+# offset (`... +0200`) also works.
+timeZone: "Europe/Stockholm"
+
+enableRobotsTXT: true
+enableGitInfo: true          # "last updated" date from git (git required in the builder)
+enableInlineShortcodes: false
+enableEmoji: false
+
+# ---------------------------------------------------------------------
+#  Apply the docs layout (left tree + right TOC + breadcrumb) to every
+#  writeup and thought.
+# ---------------------------------------------------------------------
+cascade:
+  - target:
+      path: '/writeups/**'
+    type: docs
+    sidebar:
+      open: true
+  - target:
+      path: '/thoughts/**'
+    type: docs
+    sidebar:
+      open: true
+  - target:
+      path: '/engagements/**'
+    type: docs
+    sidebar:
+      open: true
+  - target:
+      path: '/roadmap/**'
+    type: docs
+    sidebar:
+      open: true
+
+module:
+  hugoVersion:
+    extended: true
+    min: "0.146.0"
+
+# ---------------------------------------------------------------------
+#  Hugo security policy: the build may not run external programs other than
+#  git, does not read env, and makes no network calls (resources.GetRemote).
+#  Net effect: no asset is ever fetched from a CDN during the build.
+# ---------------------------------------------------------------------
+security:
+  enableInlineShortcodes: false
+  exec:
+    allow: ['^git$']
+    osEnv: ['(?i)^((HTTPS?|NO)_PROXY|PATH|PATHEXT|SYSTEMROOT|TMPDIR|TMP|TEMP|HOME|GIT_.*)$']
+  funcs:
+    getenv: ['^HUGO_']
+  http:
+    methods: ['(?i)GET']
+    urls: ['none']
+
+markup:
+  highlight:
+    noClasses: false
+    lineNos: false
+  goldmark:
+    renderer:
+      unsafe: false          # raw HTML in .md is disallowed (XSS protection for content)
+  tableOfContents:
+    # Right-hand "On this page" panel. startLevel 2 = start at h2 (## ),
+    # endLevel 6 = go all the way down to h6 → up to 5 nested levels shown
+    # (h2→h3→h4→h5→h6). Works out of the box; the theme's TOC recurses to 5.
+    startLevel: 2
+    endLevel: 6
+
+# GEO / LLM-friendly outputs:
+#  - llms      → /llms.txt  : a curated index of the site for AI crawlers
+#  - markdown  → index.md   : a clean Markdown copy of every page (easy to ingest)
+outputs:
+  home: [html, rss, llms]
+  section: [html, rss, markdown]
+  page: [html, markdown]
+
+taxonomies:
+  tag: tags
+  category: categories
+
+# ---------------------------------------------------------------------
+#  Top navbar: Writeups / Engagements / Thoughts / Roadmap / All / Tags /
+#  About / Search / GitHub / RSS
+# ---------------------------------------------------------------------
+menu:
+  main:
+    - name: Writeups
+      pageRef: /writeups
+      weight: 1
+    - name: Engagements
+      pageRef: /engagements
+      weight: 2
+    - name: Thoughts
+      pageRef: /thoughts
+      weight: 3
+    - name: Roadmap
+      pageRef: /roadmap
+      weight: 4
+    - name: All
+      pageRef: /all
+      weight: 5
+    - name: Tags
+      pageRef: /tags
+      weight: 6
+    - name: About
+      pageRef: /about
+      weight: 7
+    - name: Search
+      weight: 8
+      params:
+        type: search
+    - name: GitHub
+      weight: 9
+      url: "https://github.com/identlabse/identlab-blog"
+      params:
+        icon: github
+    - name: RSS
+      weight: 10
+      url: "/index.xml"
+      params:
+        icon: rss
+
+  sidebar:
+    - identifier: more
+      name: More
+      params:
+        type: separator
+      weight: 100
+    - name: About
+      pageRef: /about
+      weight: 101
+    - name: Source on GitHub ↗
+      url: "https://github.com/identlabse/identlab-blog"
+      weight: 102
+
+params:
+  description: "Offensive security research: pwn, binary exploitation, reverse engineering, DevSecOps."
+
+  # Used by the footer (commit link, copyright). Set repoURL to your PUBLIC repo.
+  repoURL: "https://github.com/identlabse/identlab-blog"
+  startYear: 2026
+  # Author — used in RSS, JSON-LD structured data (SEO/GEO) and attribution.
+  author:
+    name: "identlab"
+    email: "security@identlab.se"
+
+  navbar:
+    # Logo is the full "[i]dentlab" wordmark (SVG in static/images), so the text
+    # title is off to avoid showing the name twice. Want just the "[i]" mark +
+    # text title instead? set displayTitle: true and logo.path to images/mark.svg.
+    displayTitle: false
+    displayLogo: true
+    logo:
+      path: images/logo.svg
+      dark: images/logo-dark.svg
+      width: 142
+      height: 24
+    width: wide
+
+  page:
+    width: wide
+    contextMenu:
+      enable: false   # no "Open in ChatGPT/Claude" buttons
+
+  # These features pull JS from a CDN — disabled. To enable, vendor the files into assets/lib.
+  imageZoom:
+    enable: false
+
+  # "/all" firehose page (content/all/_index.md with layout: archives).
+  archives:
+    sections: [writeups, engagements, thoughts]   # sections aggregated into the all-posts list
+    dateFormat: "2006-01-02 15:04:05 -0700"
+
+  theme:
+    default: dark
+    displayToggle: true
+
+  footer:
+    enable: true
+    # The copyright + attribution + commit line is rendered entirely by
+    # layouts/_partials/custom/footer.html, so the theme's own lines are off.
+    displayCopyright: false
+    displayPoweredBy: false
+    width: wide
+
+  displayUpdatedDate: false     # git "last updated" uses commit tz; off to keep
+                                # all visible times consistently Stockholm.
+  # Post date display format (Go layout). Produces e.g. 2026-09-14 22:15:25 +0200
+  dateFormat: "2006-01-02 15:04:05 -0700"
+
+  # Right-hand "On this page" TOC. Depth is controlled by markup.tableOfContents
+  # above (endLevel), not here. displayTags shows the post's tags under the TOC.
+  toc:
+    displayTags: true
+
+  # Blog list ("Thoughts"): newest first, show tags.
+  blog:
+    list:
+      displayTags: true
+      sortBy: date
+      sortOrder: desc
+      pagerSize: 20
+    article:
+      displayPagination: true
+
+  editURL:
+    enable: true
+    base: "https://github.com/identlabse/identlab-blog/edit/main/content"
+
+  # Search: FlexSearch, served from a local file in assets/lib (not a CDN)
+  search:
+    enable: true
+    type: flexsearch
+    flexsearch:
+      index: content      # index the full article text
+      tokenize: forward
+      js: lib/flexsearch.bundle.min.js
+
+  highlight:
+    copy:
+      enable: true
+      display: hover
+
+  comments:
+    enable: false
+
+# Metadata for RSS / OpenGraph
+copyright: "© identlab.se"

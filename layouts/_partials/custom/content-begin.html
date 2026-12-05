@@ -1,0 +1,38 @@
+{{- /* Soundtrack callout + authored date, under the H1 of single pages. */ -}}
+
+{{- /* "Soundtrack of the document" — the artist/track to read this page to.
+       Set in front matter:
+         soundtrack:
+           artist: "Artist Name"
+           title:  "Track Title"
+           url:    "https://…"      # optional link to the track
+*/ -}}
+{{- with .Params.soundtrack -}}
+  {{- if or .artist .title -}}
+    <div class="doc-soundtrack not-prose" role="note">
+      <span class="doc-soundtrack-label">🎧 Soundtrack — best read to</span>
+      <span class="doc-soundtrack-track">
+        {{- with .url -}}
+          <a href="{{ . }}" target="_blank" rel="noopener noreferrer">{{ $.Params.soundtrack.artist }}{{ with $.Params.soundtrack.title }} — {{ . }}{{ end }}</a>
+        {{- else -}}
+          {{ .artist }}{{ with .title }} — <em>{{ . }}</em>{{ end }}
+        {{- end -}}
+      </span>
+    </div>
+  {{- end -}}
+{{- end -}}
+
+{{- if eq .Kind "page" -}}
+  <div class="idlab-meta hx:mt-1 hx:mb-4 hx:text-sm hx:text-gray-500 hx:dark:text-gray-400">
+    {{- if not .Date.IsZero -}}
+      <time datetime="{{ .Date.Format "2006-01-02T15:04:05Z07:00" }}">
+        {{- .Date.Format (site.Params.dateFormat | default "2006-01-02") -}}
+      </time>
+    {{- end -}}
+    {{- /* Reading time: Hugo computes .ReadingTime natively (no plugin). */ -}}
+    {{- if .ReadingTime -}}
+      {{- if not .Date.IsZero }} · {{ end -}}
+      {{ .ReadingTime }} min read
+    {{- end -}}
+  </div>
+{{- end -}}

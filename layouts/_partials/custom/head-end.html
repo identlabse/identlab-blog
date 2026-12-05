@@ -1,0 +1,41 @@
+{{- /* Preload the primary variable font to avoid a flash of fallback text.
+       Same-origin, so it satisfies CSP font-src 'self' and COEP. */ -}}
+<link rel="preload" href="/fonts/JetBrainsMono.woff2" as="font" type="font/woff2" crossorigin="anonymous">
+
+{{- /* ---- Structured data (JSON-LD) for SEO + GEO (AI search) ----
+       A <script type="application/ld+json"> block is DATA, not executable
+       JavaScript, so the strict CSP (script-src 'self') does not block it. */ -}}
+{{- $author := (site.Params.author.name | default site.Title) -}}
+{{- $lang := site.Language.Lang | default "en" -}}
+{{- if eq .Kind "page" -}}
+  {{- $desc := (.Description | default .Summary) | plainify | truncate 250 -}}
+  {{- $pub := "" -}}{{- with .Date }}{{- if not .IsZero }}{{ $pub = .Format "2006-01-02T15:04:05Z07:00" }}{{ end -}}{{- end -}}
+  {{- $mod := "" -}}{{- with .Lastmod }}{{- if not .IsZero }}{{ $mod = .Format "2006-01-02T15:04:05Z07:00" }}{{ end -}}{{- end -}}
+  {{- $kw := "" -}}{{- with .Params.tags }}{{ $kw = delimit . ", " }}{{- end -}}
+  {{- $ld := dict
+      "@context" "https://schema.org"
+      "@type" "TechArticle"
+      "headline" .Title
+      "description" $desc
+      "url" .Permalink
+      "mainEntityOfPage" .Permalink
+      "inLanguage" $lang
+      "author" (dict "@type" "Person" "name" $author)
+      "publisher" (dict "@type" "Organization" "name" site.Title "url" site.BaseURL)
+      "datePublished" $pub
+      "dateModified" $mod
+      "keywords" $kw
+  -}}
+  <script type="application/ld+json">{{ $ld | jsonify | safeJS }}</script>
+{{- else if .IsHome -}}
+  {{- $ld := dict
+      "@context" "https://schema.org"
+      "@type" "WebSite"
+      "name" site.Title
+      "url" site.BaseURL
+      "description" (site.Params.description | default "")
+      "inLanguage" $lang
+      "publisher" (dict "@type" "Organization" "name" site.Title "url" site.BaseURL)
+  -}}
+  <script type="application/ld+json">{{ $ld | jsonify | safeJS }}</script>
+{{- end -}}

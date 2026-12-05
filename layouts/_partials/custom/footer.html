@@ -1,0 +1,31 @@
+{{- /*
+  Custom footer — one line:
+    Built with passion using Hugo, Hextra theme (MIT) from <commit> © <year> identlab.se
+  Hugo / Hextra / MIT / <commit> are links. The year is dynamic (a range once the
+  start year differs from the current one). The commit short-hash is injected at
+  build time by the builder (HUGO_PARAMS_commit); if unset (local preview) the
+  "from <commit>" part is omitted.
+*/ -}}
+{{- $a := "hx:underline hx:decoration-from-font hx:underline-offset-2" -}}
+{{- $repo := site.Params.repoURL | default "" -}}
+{{- $start := int (site.Params.startYear | default now.Year) -}}
+{{- $now := now.Year -}}
+{{- $years := cond (ge $start $now) (printf "%d" $now) (printf "%d–%d" $start $now) -}}
+{{- $commit := site.Params.commit | default "" -}}
+
+<div class="hextra-footer-line hx:w-full hx:py-6 hx:text-sm hx:text-gray-500 hx:dark:text-gray-400 hx:text-center hx:sm:text-left">
+  <p class="hx:text-xs">
+    For education &amp; authorized research only — published with written consent.
+    Provided for information; the author accepts no liability.
+    <a class="{{ $a }}" href="{{ "disclaimer/" | relURL }}">Disclaimer</a>.
+  </p>
+  <p>
+    Built with passion using
+    <a class="{{ $a }}" target="_blank" rel="noopener noreferrer" href="https://gohugo.io/">Hugo</a>,
+    <a class="{{ $a }}" target="_blank" rel="noopener noreferrer" href="https://github.com/imfing/hextra">Hextra</a>
+    theme
+    (<a class="{{ $a }}" target="_blank" rel="noopener noreferrer" href="https://github.com/imfing/hextra/blob/main/LICENSE">MIT</a>)
+    {{- with $commit }} from {{ if $repo }}<a class="{{ $a }}" target="_blank" rel="noopener noreferrer" href="{{ $repo }}/commit/{{ . }}"><code>{{ . }}</code></a>{{ else }}<code>{{ . }}</code>{{ end }}{{ end }}
+    © {{ $years }} identlab.se
+  </p>
+</div>

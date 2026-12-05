@@ -1,0 +1,38 @@
+{{- /*
+  SITE OVERRIDE of Hextra's code-block render hook.
+
+  Adds a language label header to every highlighted code block (like the
+  filename bar, reusing the theme's own `.hextra-code-filename` styling so no
+  CSS rebuild is needed), while keeping the copy button. If the fence has an
+  explicit {filename="..."} we show that instead (theme default). Plain blocks
+  with no/unknown language get no header, exactly as before.
+*/ -}}
+{{- $class := .Attributes.class | default "" -}}
+{{- $filename := .Attributes.filename | default "" -}}
+{{- $base_url := .Attributes.base_url | default "" -}}
+{{- $lang := .Attributes.lang | default .Type -}}
+
+{{- /* Pretty names for common languages; fall back to the raw token. */ -}}
+{{- $labels := dict
+  "c" "C" "cpp" "C++" "cs" "C#" "go" "Go" "rust" "Rust" "py" "Python"
+  "python" "Python" "js" "JavaScript" "ts" "TypeScript" "sh" "Shell"
+  "bash" "Bash" "zsh" "Zsh" "powershell" "PowerShell" "ps1" "PowerShell"
+  "sql" "SQL" "json" "JSON" "yaml" "YAML" "yml" "YAML" "toml" "TOML"
+  "html" "HTML" "css" "CSS" "asm" "Assembly" "nasm" "Assembly"
+  "dockerfile" "Dockerfile" "ruby" "Ruby" "php" "PHP" "java" "Java" -}}
+{{- $label := index $labels (lower $lang) | default $lang -}}
+
+<div class="hextra-code-block hx:relative hx:mt-6 hx:first:mt-0 hx:group/code">
+  {{- if $filename -}}
+    {{- partial "components/codeblock" (dict "filename" $filename "lang" $lang "base_url" $base_url "content" .Inner "options" .Options) -}}
+  {{- else if and $lang (transform.CanHighlight $lang) -}}
+    <div class="hextra-code-filename not-prose" dir="auto">{{ $label }}</div>
+    {{- partial "components/codeblock" (dict "lang" $lang "content" .Inner "options" .Options) -}}
+  {{- else -}}
+    {{- partial "components/codeblock" (dict "lang" $lang "content" .Inner "options" .Options) -}}
+  {{- end -}}
+
+  {{- if or (eq site.Params.highlight.copy.enable nil) (site.Params.highlight.copy.enable) -}}
+    {{- partialCached "components/codeblock-copy-button" (dict "filename" $filename) $filename -}}
+  {{- end -}}
+</div>

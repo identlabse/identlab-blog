@@ -1,0 +1,4 @@
+admin
+api
+staging
+dev
