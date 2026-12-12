@@ -156,6 +156,10 @@ params:
     name: "identlab"
     email: "security@identlab.se"
 
+  images:
+  	# Link preview
+    - /images/og.png
+
   navbar:
     # Logo is the full "[i]dentlab" wordmark (SVG in static/images), so the text
     # title is off to avoid showing the name twice. Want just the "[i]" mark +
