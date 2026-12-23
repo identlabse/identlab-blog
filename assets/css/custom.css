@@ -127,18 +127,21 @@
 }
 
 /* ==================================================================
-   Pin the footer to the bottom of the viewport on short pages, so it
-   never floats up into the middle. Standard flex sticky-footer: make the
-   body a full-height column and let the footer take the leftover space
-   above it. baseof.html order: skip-link, banner, navbar, main, footer.
+   Keep the footer (disclaimer + attribution — important info) visible at
+   the bottom of the viewport at all times, instead of hiding below the
+   fold until you scroll. position: sticky; bottom: 0 pins it to the
+   viewport edge while content scrolls behind its opaque background.
+   NB: do NOT make <body> a flex column for this — that breaks the theme's
+   sticky left sidebar / TOC alignment on pages with a nav tree.
    ================================================================== */
-body {
-  display: flex;
-  flex-direction: column;
-  min-height: 100vh;
+footer.hextra-footer {
+  position: sticky;
+  bottom: 0;
+  z-index: 10;
+  border-top: 1px solid rgba(0, 0, 0, 0.06);
 }
-body > footer.hextra-footer {
-  margin-top: auto;
+.dark footer.hextra-footer {
+  border-top-color: rgba(255, 255, 255, 0.08);
 }
 
 /* ==================================================================
