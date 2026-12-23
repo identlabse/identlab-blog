@@ -25,7 +25,7 @@
                   <div>
                     <a href="{{ .RelPermalink }}" class="hx:font-medium hx:text-gray-700 hx:dark:text-gray-300 hx:transition-colors hx:duration-150 hx:hover:text-primary-600 hx:dark:hover:text-primary-400">{{ .Title }}</a>
                     <span class="hx:ml-2 hx:text-xs hx:text-gray-400 hx:dark:text-gray-500">{{ (index (split .RelPermalink "/") 1) }}</span>
-                    {{- with .Params.tags }}<span class="hx:text-xs hx:leading-7">{{ partial "tags.html" (dict "context" $page) }}</span>{{- end }}
+                    {{- with .Params.tags }}<span class="idlab-taglist hx:text-xs hx:leading-7">{{ partial "tags.html" (dict "context" $page) }}</span>{{- end }}
                   </div>
                 </div>
               {{- end }}

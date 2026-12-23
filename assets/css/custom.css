@@ -141,6 +141,19 @@ body > footer.hextra-footer {
   margin-top: auto;
 }
 
+/* ==================================================================
+   Tags — lowercase (handled in templates), packed a little tighter.
+     • inline tag lists (article/listing): .idlab-tag gap ~0.35rem.
+     • the first tag sits ~2x that gap from the section label before it
+       (.idlab-taglist left margin), so it no longer touches it.
+     • /tags page (.idlab-termlist): flow with equal horizontal/vertical
+       gaps instead of an aligned grid.
+   ================================================================== */
+.idlab-tag { margin-right: 0.35rem; }
+.idlab-tag:last-child { margin-right: 0; }
+.idlab-taglist { margin-left: 0.7rem; }
+.idlab-termlist { gap: 0.4rem 0.7rem; }
+
 /* ---- Code → JetBrains Mono, no programming ligatures (exact bytes) ---- */
 .hextra-code-block,
 .content :where(pre, code) {

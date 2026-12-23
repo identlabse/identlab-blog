@@ -1,0 +1,12 @@
+{{- /*
+  Project override of the theme's inline tag list.
+  Tags are rendered fully lowercase and packed a little tighter together
+  (spacing in .idlab-tag, custom.css). No alignment — they just flow.
+*/ -}}
+{{- $context := .context -}}
+
+{{- range $tag := $context.Params.tags -}}
+  {{- with $context.Site.GetPage (printf "/tags/%s" $tag) -}}
+    <a class="idlab-tag hx:text-gray-500 hx:hover:text-gray-900 hx:dark:text-gray-400 hx:dark:hover:text-gray-100 hx:contrast-more:text-gray-800 hx:contrast-more:dark:text-gray-50" href="{{ .RelPermalink }}">#{{ lower $tag }}</a>
+  {{- end -}}
+{{- end -}}
