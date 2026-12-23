@@ -188,6 +188,30 @@ footer.hextra-footer {
   margin-bottom: 2rem;     /* gap down to the button */
 }
 
+/* ==================================================================
+   Code-block "Copy" button: the theme sizes the icon wrapper (h-4 w-4) but
+   not the injected <svg>, so with inline layout the glyph sits on the text
+   baseline and the pointer/hit area only covers part of the button. Make the
+   button (and icon wrappers) flex-centred and size the svg explicitly, so the
+   whole button is a clean, clickable target with a pointer cursor throughout.
+   ================================================================== */
+.hextra-code-copy-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+.hextra-code-copy-btn .hextra-copy-icon,
+.hextra-code-copy-btn .hextra-success-icon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.hextra-code-copy-btn svg {
+  width: 1rem;
+  height: 1rem;
+  display: block;
+}
+
 /* ---- Code → JetBrains Mono, no programming ligatures (exact bytes) ---- */
 .hextra-code-block,
 .content :where(pre, code) {
