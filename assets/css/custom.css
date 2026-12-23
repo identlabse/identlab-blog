@@ -126,6 +126,21 @@
   margin-inline-end: 0.5rem;
 }
 
+/* ==================================================================
+   Pin the footer to the bottom of the viewport on short pages, so it
+   never floats up into the middle. Standard flex sticky-footer: make the
+   body a full-height column and let the footer take the leftover space
+   above it. baseof.html order: skip-link, banner, navbar, main, footer.
+   ================================================================== */
+body {
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+}
+body > footer.hextra-footer {
+  margin-top: auto;
+}
+
 /* ---- Code → JetBrains Mono, no programming ligatures (exact bytes) ---- */
 .hextra-code-block,
 .content :where(pre, code) {
