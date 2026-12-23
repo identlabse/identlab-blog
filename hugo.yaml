@@ -245,7 +245,9 @@ params:
 
   editURL:
     enable: true
-    base: "https://github.com/identlabse/identlab-blog/edit/main/content"
+    # "View" (read) the page, so point at /blob/ (GitHub's file view) rather
+    # than /edit/ (the web editor). The link label is set in i18n/en.yaml.
+    base: "https://github.com/identlabse/identlab-blog/blob/main/content"
 
   # Search: FlexSearch, served from a local file in assets/lib (not a CDN)
   search:
