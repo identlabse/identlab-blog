@@ -1,7 +1,7 @@
 {{ define "main" }}
 
   {{- /* Sections to include in the "All posts" firehose. */ -}}
-  {{- $sections := site.Params.archives.sections | default (slice "writeups" "thoughts") -}}
+  {{- $sections := site.Params.archives.sections | default (slice "writeups" "misc") -}}
   {{- $dateFormat := site.Params.archives.dateFormat | default "2006-01-02" -}}
   {{- $pages := where (where site.RegularPages "Section" "in" $sections) "Params.sidebar.exclude" "!=" true -}}
   {{- $groups := $pages.GroupByDate "2006" "desc" -}}

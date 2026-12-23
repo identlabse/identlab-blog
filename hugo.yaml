@@ -28,7 +28,7 @@ cascade:
     sidebar:
       open: true
   - target:
-      path: '/thoughts/**'
+      path: '/misc/**'
     type: docs
     sidebar:
       open: true
@@ -91,7 +91,7 @@ taxonomies:
   category: categories
 
 # ---------------------------------------------------------------------
-#  Top navbar: Writeups / Engagements / Thoughts / Roadmap / All / Tags /
+#  Top navbar: Writeups / Engagements / Misc / Roadmap / All / Tags /
 #  About / Search / GitHub / RSS
 # ---------------------------------------------------------------------
 menu:
@@ -102,8 +102,8 @@ menu:
     - name: Engagements
       pageRef: /engagements
       weight: 2
-    - name: Thoughts
-      pageRef: /thoughts
+    - name: Misc
+      pageRef: /misc
       weight: 3
     - name: Roadmap
       pageRef: /roadmap
@@ -184,7 +184,7 @@ params:
 
   # "/all" firehose page (content/all/_index.md with layout: archives).
   archives:
-    sections: [writeups, engagements, thoughts]   # sections aggregated into the all-posts list
+    sections: [writeups, engagements, misc]   # sections aggregated into the all-posts list
     dateFormat: "2006-01-02 15:04:05 -0700"
 
   theme:

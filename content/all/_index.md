@@ -4,4 +4,4 @@ layout: archives
 sidebar:
   exclude: true
 ---
-Everything on the site — writeups and thoughts — newest first.
+Everything on the site — writeups, engagements and misc — newest first.
