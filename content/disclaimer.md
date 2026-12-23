@@ -91,7 +91,7 @@ consult a qualified lawyer in the relevant jurisdiction.
 
 If you believe any content here discloses something inappropriately, infringes
 your rights, or should be corrected or removed, contact
-`security@identlab.se` and the author will review it in good faith.
+`ident@identlab.se` and the author will review it in good faith.
 
 ## 10. Acceptance
 

@@ -154,7 +154,7 @@ params:
   # Author — used in RSS, JSON-LD structured data (SEO/GEO) and attribution.
   author:
     name: "identlab"
-    email: "security@identlab.se"
+    email: "ident@identlab.se"
 
   images:
   # Link preview
