@@ -1,2 +1,7 @@
 # Site-level i18n overrides (win over the theme's strings).
 copyright: "© 2026 identlab.se"
+
+# The repo is read-only to visitors (only the author can edit), so "Edit this
+# page" is misleading — the link just opens the source on GitHub. Relabel it.
+# To drop the link entirely instead, set params.editURL.enable: false in hugo.yaml.
+editThisPage: "View this page on GitHub →"
