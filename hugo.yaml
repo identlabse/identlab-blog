@@ -157,7 +157,7 @@ params:
     email: "security@identlab.se"
 
   images:
-  	# Link preview
+  # Link preview
     - /images/og.png
 
   navbar:
