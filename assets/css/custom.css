@@ -110,10 +110,26 @@
    ================================================================== */
 .idlab-btn {
   padding: 0.75rem 1.5rem;          /* 12px vertical, 24px horizontal */
-  border-radius: 0.375rem;
+  border-radius: 0.5rem;
   text-transform: lowercase;        /* belt-and-suspenders with {{ lower }} */
   text-align: center;
+  /* Muted-blue callout look (TLS-quirks refs): tinted bg + blue text,
+     not solid primary. Colour deepens on hover; padding never changes. */
+  color: #2563eb;
+  background: rgba(59, 130, 246, 0.12);
   transition: background-color 0.2s ease-in, color 0.2s ease-in;
+}
+.idlab-btn:hover {
+  color: #1d4ed8;
+  background: rgba(59, 130, 246, 0.20);
+}
+.dark .idlab-btn {
+  color: #93c5fd;
+  background: rgba(59, 130, 246, 0.16);
+}
+.dark .idlab-btn:hover {
+  color: #bfdbfe;
+  background: rgba(59, 130, 246, 0.26);
 }
 
 /* ==================================================================

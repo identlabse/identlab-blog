@@ -4,7 +4,9 @@ layout: hextra-home
 ---
 
 {{< hextra/hero-headline >}}
-  Introduce chaos. Map the fault lines. Leave no trace.
+Introduce chaos.\
+Map the fault lines.\
+Leave no trace.
 {{< /hextra/hero-headline >}}
 
 {{< hextra/hero-subtitle >}}
