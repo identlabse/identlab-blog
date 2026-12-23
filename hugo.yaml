@@ -153,7 +153,7 @@ params:
   startYear: 2026
   # Author — used in RSS, JSON-LD structured data (SEO/GEO) and attribution.
   author:
-    name: "identlab"
+    name: "ident"
     email: "ident@identlab.se"
 
   images:
