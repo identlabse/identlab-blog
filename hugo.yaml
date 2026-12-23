@@ -115,9 +115,12 @@ menu:
     - name: Misc
       pageRef: /misc
       weight: 3
-    - name: Roadmap
-      pageRef: /roadmap
-      weight: 4
+    # Roadmap temporarily hidden from the navbar (needs deeper work). The
+    # section still builds and is reachable by URL, and still appears in
+    # /all & /tags; uncomment to restore it to the menu.
+    # - name: Roadmap
+    #   pageRef: /roadmap
+    #   weight: 4
     - name: All
       pageRef: /all
       weight: 5
