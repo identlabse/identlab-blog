@@ -173,6 +173,21 @@ footer.hextra-footer {
 .idlab-taglist { margin-left: 0.7rem; }
 .idlab-termlist { gap: 0.4rem 0.7rem; }
 
+/* ==================================================================
+   Home hero rhythm. The headline can span several lines, and the three
+   blocks (headline / subtitle / button) were too tightly stacked.
+     • headline line-height loosened (was leading-none) for multi-line.
+     • gaps opened up: headline->subtitle and subtitle->button.
+   Values are easy to tune here if you want more / less air.
+   ================================================================== */
+.idlab-hero-headline {
+  line-height: 1.4;
+  margin-bottom: 1.5rem;   /* gap down to the subtitle */
+}
+.idlab-hero-subtitle {
+  margin-bottom: 2rem;     /* gap down to the button */
+}
+
 /* ---- Code → JetBrains Mono, no programming ligatures (exact bytes) ---- */
 .hextra-code-block,
 .content :where(pre, code) {

@@ -1,0 +1,15 @@
+{{- /*
+  Project override of Hextra's hero-headline.
+  Same as upstream, but drop `hx:leading-none` and add `idlab-hero-headline`
+  so line-height and the gap to the subtitle are controlled in custom.css
+  (the headline can span several lines, which need breathing room).
+
+  @param {string} style The style of the headline.
+*/ -}}
+
+{{- $style := .Get "style" -}}
+
+{{- /* Keep the opening tag on one line: when nested, a lone ">" is parsed as a blockquote marker. */ -}}
+<h1 class="idlab-hero-headline not-prose hx:text-4xl hx:font-bold hx:tracking-tighter hx:md:text-5xl hx:py-2 hx:bg-clip-text hx:text-transparent hx:bg-gradient-to-r hx:from-gray-900 hx:to-gray-600 hx:dark:from-gray-100 hx:dark:to-gray-400"{{ with $style }} style="{{ . | safeCSS }}"{{ end }}>
+  {{ .Inner | markdownify }}
+</h1>

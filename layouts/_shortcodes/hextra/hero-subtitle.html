@@ -1,0 +1,14 @@
+{{- /*
+  Project override of Hextra's hero-subtitle.
+  Same as upstream, plus the `idlab-hero-subtitle` class so the gap down to
+  the button is controlled in custom.css.
+
+  @param {string} style The style of the subtitle.
+*/ -}}
+
+{{- $style := .Get "style" -}}
+
+{{- /* Keep the opening tag on one line: when nested, a lone ">" is parsed as a blockquote marker. */ -}}
+<p class="idlab-hero-subtitle not-prose hx:text-xl hx:text-gray-600 hx:dark:text-gray-400 hx:sm:text-xl"{{ with $style }} style="{{ . | safeCSS }}"{{ end }}>
+  {{ .Inner | markdownify }}
+</p>
