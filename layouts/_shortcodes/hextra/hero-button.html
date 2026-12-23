@@ -1,0 +1,23 @@
+{{- /*
+  Project override of Hextra's hero-button.
+
+  identlab style: every button (now and future) is rendered as a bracketed,
+  lowercase label — [ read the posts ] — with generous SYMMETRIC padding
+  (left == right, horizontal 2x the vertical) so it reads like a CTF prompt
+  and stays visually distinct from a selected left-menu item. Shape, padding
+  and hover colours live in assets/css/custom.css (.idlab-btn).
+
+  @param {string} link The link of the button.
+  @param {string} text The text of the button (always shown lowercase).
+  @param {string} style Optional inline style passthrough.
+*/ -}}
+
+{{- $link := .Get "link" -}}
+{{- $text := .Get "text" -}}
+{{- $style := .Get "style" -}}
+
+{{- $external := hasPrefix $link "http" -}}
+{{- $href := cond (hasPrefix $link "/") ($link | relURL) $link -}}
+
+{{- /* Keep the opening tag on one line: when nested, a lone ">" is parsed as a blockquote marker. */ -}}
+<a href="{{ $href }}" class="idlab-btn not-prose hx:font-medium hx:cursor-pointer hx:inline-block hx:text-white hx:bg-primary-600 hx:hover:bg-primary-700 hx:dark:bg-primary-600 hx:dark:hover:bg-primary-700 hx:hextra-focus-visible"{{ with $style }} style="{{ . | safeCSS }}"{{ end }}{{ if $external }} target="_blank" rel="noreferrer"{{ end }}>[&nbsp;{{ lower $text }}&nbsp;]</a>
