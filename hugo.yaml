@@ -33,6 +33,11 @@ cascade:
     sidebar:
       open: true
   - target:
+      path: '/drills/**'
+    type: docs
+    sidebar:
+      open: true
+  - target:
       path: '/engagements/**'
     type: docs
     sidebar:
@@ -115,6 +120,9 @@ menu:
     - name: Misc
       pageRef: /misc
       weight: 3
+    - name: Drills
+      pageRef: /drills
+      weight: 4
     # Roadmap temporarily hidden from the navbar (needs deeper work). The
     # section still builds and is reachable by URL, and still appears in
     # /all & /tags; uncomment to restore it to the menu.
