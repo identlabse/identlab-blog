@@ -8,9 +8,13 @@
   {{- with $children -}}
     <div class="hextra-cards hx:mt-6 hx:gap-4 hx:grid not-prose" style="--hextra-cards-grid-cols: 2;">
       {{- range . -}}
-        {{- $sub := .Params.description | default "" -}}
+        {{- $desc := .Params.description | default "" -}}
+        {{- $sub := $desc -}}
         {{- if and (eq .Kind "page") (not .Date.IsZero) -}}
-          {{- $sub = printf "%s · %s" (.Date.Format "2006-01-02") $sub -}}
+          {{- $date := .Date.Format "2006-01-02" -}}
+          {{- /* Join with " · " only when there is a description after the date,
+                 otherwise show the date alone (no dangling separator). */ -}}
+          {{- $sub = cond (ne $desc "") (printf "%s · %s" $date $desc) $date -}}
         {{- end -}}
         {{- partial "shortcodes/card" (dict "page" $ "link" .RelPermalink "title" .LinkTitle "subtitle" $sub) -}}
       {{- end -}}
