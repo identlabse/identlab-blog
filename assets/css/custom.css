@@ -116,6 +116,16 @@
   transition: background-color 0.2s ease-in, color 0.2s ease-in;
 }
 
+/* ==================================================================
+   Navbar colour-mode toggle (single icon, left of the text menu).
+   The nav lays items out with a ~0.5rem gap; add another 0.5rem to the
+   right of the toggle so it sits at double that distance from the first
+   menu item (per spec), clearly separated from the link group.
+   ================================================================== */
+.hextra-nav-container nav > div:has(> .hextra-theme-toggle) {
+  margin-inline-end: 0.5rem;
+}
+
 /* ---- Code → JetBrains Mono, no programming ligatures (exact bytes) ---- */
 .hextra-code-block,
 .content :where(pre, code) {

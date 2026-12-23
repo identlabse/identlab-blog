@@ -96,6 +96,16 @@ taxonomies:
 # ---------------------------------------------------------------------
 menu:
   main:
+    # Colour-mode switch as a single icon, left of the text menu. Weight -1
+    # (negative, not 0 — Hugo treats weight 0 as "unset" and sorts it LAST)
+    # places it before Writeups (weight 1). hideLabel is derived from the
+    # absence of params.label, so this shows the icon only; clicking it opens
+    # the Light/Dark/System menu. Default mode is Dark (params.theme.default).
+    # The old full-width toggle strip is turned off via theme.displayToggle.
+    - name: Theme
+      weight: -1
+      params:
+        type: theme-toggle
     - name: Writeups
       pageRef: /writeups
       weight: 1
@@ -189,7 +199,10 @@ params:
 
   theme:
     default: dark
-    displayToggle: true
+    # The colour-mode switch lives in the top navbar (menu item, type:
+    # theme-toggle). Turn off the theme's own full-width toggle strip that
+    # otherwise appears in the sidebar/footer and eats vertical space.
+    displayToggle: false
 
   footer:
     enable: true
