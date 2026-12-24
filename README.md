@@ -25,7 +25,8 @@ content/
 
 Order writeups by level with `weight:` in the front matter; leave `weight` off
 dated essays and they sort newest-first automatically. A new top-level section is
-just a folder + a `menu.main` entry in `hugo.yaml` (details in the ops repo).
+just a folder + a `menu.main` entry in `hugo.yaml` (details in the blog's separate
+deployment repo).
 
 ## Assets next to a writeup (scripts, payloads, wordlists, images)
 
