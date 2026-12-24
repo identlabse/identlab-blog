@@ -93,6 +93,23 @@
   font-weight: 400;
 }
 
+/* Article prev/next pager (bottom of a docs page) → match the breadcrumbs and
+   menu: JetBrains Mono, thin, text-sm size, with a proportional chevron, instead
+   of the prose font at text-base/text-lg + font-medium. Targeted by the pager
+   links' unique max-w-[50%] class; if the theme renames it the pager just
+   reverts to its default look (nothing breaks). */
+a[class*="max-w-[50%]"] {
+  font-family: var(--idlab-font-mono);
+  font-weight: 300;
+  font-size: 0.875rem;          /* = breadcrumb (text-sm) */
+}
+a[class*="max-w-[50%]"]:hover {
+  font-weight: 400;             /* same hover convention as the chrome */
+}
+a[class*="max-w-[50%]"] svg {
+  height: 1em;                  /* shrink the chevron to the smaller text */
+}
+
 /* Current / selected item reads as normal, standing out from thin siblings. */
 .hextra-sidebar-item[data-active="true"] > a,
 .hextra-nav-container a[aria-current],
