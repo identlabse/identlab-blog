@@ -123,9 +123,12 @@ menu:
     - name: Drills
       pageRef: /drills
       weight: 4
-    # Roadmap temporarily hidden from the navbar (needs deeper work). The
-    # section still builds and is reachable by URL, and still appears in
-    # /all & /tags; uncomment to restore it to the menu.
+    # Roadmap temporarily hidden (needs deeper work). Two places hide it:
+    #   1. this navbar entry is commented out (below), and
+    #   2. content/roadmap/_index.md has sidebar.exclude: true (left sidebar).
+    # The section still builds and is reachable by URL. It has no posts or tags,
+    # so it does not show in /all or /tags. To restore: uncomment this entry AND
+    # remove the sidebar.exclude in content/roadmap/_index.md.
     # - name: Roadmap
     #   pageRef: /roadmap
     #   weight: 4
