@@ -219,7 +219,13 @@ separate deployment repo.
 - **Sections & order**: a section is a folder with `_index.md`; its `weight` orders
   it among sibling sections; pages' `weight` orders them inside it (§2).
 - **Nav**: top menu lives in `hugo.yaml` (`menu.main`). Roadmap is currently
-  commented out there (hidden); Drills is a landing stub.
+  hidden; Drills is a landing stub.
+- **Hiding a section**: the navbar and the left sidebar are built **separately**,
+  so hiding a whole section takes two places — comment its `menu.main` entry in
+  `hugo.yaml` **and** add `sidebar: { exclude: true }` to its `_index.md`
+  (otherwise it still shows in the sidebar on top-level pages like About). It then
+  stays reachable by URL; delete the folder to remove it entirely. Restore =
+  reverse both. (Roadmap is the live example.)
 - **Tags**: lowercase; they render on the page, `/tags`, and in `/all`.
 - **Version note**: shortcodes above are for Hextra **v0.13.0** (vendored). On a
   theme bump, re-verify against the new source — see `THEME-OVERRIDES.md` in the
