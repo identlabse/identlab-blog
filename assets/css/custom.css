@@ -207,6 +207,14 @@ footer.hextra-footer {
   height: 1rem;
   display: block;
 }
+/* The language header (.hextra-code-filename) is an absolute, full-width bar
+   with z-index:1. The copy button sits ~11px from the top, so its upper part
+   overlaps that bar — and because the button's container has no z-index (auto),
+   the header paints on top and swallows clicks/hover there (pointer only in the
+   lower part). Lift the button container above the header. */
+.hextra-code-copy-btn-container {
+  z-index: 2;
+}
 
 /* ==================================================================
    Hextra 0.13.0 sidebar off-by-one at exactly 768px.
