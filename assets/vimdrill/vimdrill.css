@@ -1,0 +1,345 @@
+/* vimdrill — component styles for the identlab blog (Hugo + Hextra).
+   Everything is scoped under .vd. Colours come from the Hextra theme
+   (--hx-color-*), fonts from the blog's custom.css (--idlab-font-*), so the
+   trainer follows the site palette and the light/dark toggle (.dark on <html>).
+   Layout adapts to the width of the component (container queries), not the
+   viewport, so it fits both a wide page and a narrow docs column.
+   Chrome (labels, tabs, keys) = mono 300, active 400; text = prose font. */
+
+.vd {
+  --vd-prose: var(--idlab-font-prose, var(--hx-font-sans, ui-sans-serif, system-ui, sans-serif));
+  --vd-mono: var(--idlab-font-mono, var(--hx-font-mono, ui-monospace, SFMono-Regular, Menlo, monospace));
+  --vd-ink: var(--hx-color-gray-900, #101828);
+  --vd-muted: var(--hx-color-gray-500, #6a7282);
+  --vd-line: color-mix(in srgb, var(--hx-color-gray-400, #99a1af) 35%, transparent);
+  --vd-accent: var(--hx-color-primary-600, hsl(212deg 100% 45%));
+  --vd-accent-ink: #fff;
+  --vd-accent-soft: color-mix(in srgb, var(--hx-color-primary-500, hsl(212deg 100% 50%)) 9%, transparent);
+  --vd-ok: #15803d;
+  --vd-bad: #b42318;
+  --vd-gold: #a15c07;
+  --vd-vis: #7e22ce;
+  /* editor = a code block of the theme: primary-700 at 5% on light */
+  --vd-ed-bg: color-mix(in srgb, var(--hx-color-primary-700, hsl(212deg 100% 39%)) 5%, transparent);
+  --vd-ed-line: color-mix(in srgb, var(--hx-color-primary-700, hsl(212deg 100% 39%)) 7%, transparent);
+  --vd-ed-ink: var(--hx-color-gray-800, #1e2939);
+  --vd-ed-dim: var(--hx-color-gray-400, #99a1af);
+  --vd-cursor: var(--hx-color-primary-500, hsl(212deg 100% 50%));
+  --vd-cursor-ink: #fff;
+  --vd-sel: color-mix(in srgb, var(--hx-color-primary-500, hsl(212deg 100% 50%)) 22%, transparent);
+
+  --vd-bg: #fff;
+  container-type: inline-size;
+  color: var(--vd-ink);
+  font-family: var(--vd-prose);
+  font-size: 1rem;
+  line-height: 1.6;
+  margin-top: 1.5rem;
+}
+.dark .vd {
+  --vd-bg: var(--hx-color-dark, #111);
+  --vd-ink: var(--hx-color-gray-100, #f3f4f6);
+  --vd-muted: var(--hx-color-gray-400, #99a1af);
+  --vd-line: color-mix(in srgb, var(--hx-color-gray-100, #f3f4f6) 12%, transparent);
+  --vd-accent: var(--hx-color-primary-400, hsl(204deg 100% 66%));
+  --vd-accent-ink: #111;
+  --vd-accent-soft: color-mix(in srgb, var(--hx-color-primary-300, hsl(204deg 100% 73%)) 10%, transparent);
+  --vd-ok: #4ade80;
+  --vd-bad: #f87171;
+  --vd-gold: #fbbf24;
+  --vd-vis: #c084fc;
+  --vd-ed-bg: color-mix(in srgb, var(--hx-color-primary-300, hsl(204deg 100% 73%)) 10%, transparent);
+  --vd-ed-line: color-mix(in srgb, var(--hx-color-primary-300, hsl(204deg 100% 73%)) 8%, transparent);
+  --vd-ed-ink: var(--hx-color-gray-100, #f3f4f6);
+  --vd-ed-dim: var(--hx-color-gray-500, #6a7282);
+  --vd-cursor: var(--hx-color-primary-400, hsl(204deg 100% 66%));
+  --vd-cursor-ink: #111;
+  --vd-sel: color-mix(in srgb, var(--hx-color-primary-400, hsl(204deg 100% 66%)) 28%, transparent);
+}
+
+.vd *, .vd *::before, .vd *::after { box-sizing: border-box; }
+.vd :where(h2, h3, p, ul, li, pre) { margin: 0; padding: 0; border: 0; }
+:where(.vd) :where(button) { font: inherit; color: inherit; cursor: pointer; }
+.vd :focus-visible { outline: 2px solid var(--vd-accent); outline-offset: 2px; }
+.vd [hidden] { display: none !important; }
+
+/* chrome text: mono, thin; current / hover: normal */
+.vd :where(.vd-chrome, .vd-eyebrow, .vd-tab, .vd-chip, .vd-lbl, .vd-status, .vd-stats, .vd-st, .vd-linkbtn, .vd-dlbl, .vd-next, .vd-why) {
+  font-family: var(--vd-mono);
+  font-weight: 300;
+  font-variant-ligatures: none;
+  font-feature-settings: "liga" 0, "calt" 0;
+}
+.vd kbd {
+  display: inline-block;
+  min-width: 1.75em;
+  margin: 0 1px;
+  padding: .28em .42em;
+  border: 1px solid var(--vd-line);
+  border-bottom-width: 2px;
+  border-radius: .375rem;
+  background: color-mix(in srgb, var(--vd-ink) 4%, transparent);
+  color: var(--vd-ink);
+  font: 400 .84em/1 var(--vd-mono);
+  font-variant-ligatures: none;
+  text-align: center;
+  white-space: pre;
+}
+.vd kbd.wide { padding-inline: .55em; }
+
+/* ---------- toolbar ---------- */
+.vd-bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: .75rem 1.25rem;
+  padding-bottom: 1rem;
+  border-bottom: 1px solid var(--vd-line);
+}
+.vd-progress { flex: 1 1 14rem; display: grid; grid-template-columns: auto 1fr; align-items: center; gap: .25rem .75rem; }
+.vd-progress .vd-chrome { font-size: .8rem; color: var(--vd-muted); }
+.vd-progress b { font: 400 .95rem var(--vd-mono); color: var(--vd-ink); font-variant-numeric: tabular-nums; }
+.vd-meter { grid-column: 1 / -1; height: 4px; border-radius: 2px; background: var(--vd-line); overflow: hidden; }
+.vd-meter i { display: block; height: 100%; background: var(--vd-accent); transition: width .3s; }
+.vd-tools { display: flex; flex-wrap: wrap; align-items: center; gap: .6rem; }
+/* Buttons use the blog class .idlab-btn (lowercase, symmetric 12/24 px padding,
+   muted-blue callout colours). The fallback below has the specificity of a bare
+   element selector, so the blog's own .idlab-btn always wins inside the blog,
+   and outside it the trainer still looks the same. Only layout lives on .vd-btn. */
+button:where(.vd .idlab-btn) {
+  padding: .75rem 1.5rem;
+  border-radius: .5rem;
+  text-transform: lowercase;
+  text-align: center;
+  color: #2563eb;
+  background: rgba(59, 130, 246, .12);
+  transition: background-color .2s ease-in, color .2s ease-in;
+}
+button:where(.vd .idlab-btn:hover) { color: #1d4ed8; background: rgba(59, 130, 246, .20); }
+button:where(.dark .vd .idlab-btn) { color: #93c5fd; background: rgba(59, 130, 246, .16); }
+button:where(.dark .vd .idlab-btn:hover) { color: #bfdbfe; background: rgba(59, 130, 246, .26); }
+.vd .vd-btn {
+  border: 0;
+  font-family: var(--vd-prose);
+  font-size: .875rem;
+  font-weight: 500;
+  line-height: 1.25;
+  text-transform: lowercase;
+  white-space: nowrap;
+  cursor: pointer;
+}
+.vd-linkbtn { border: 0; background: none; padding: 0; font-size: .75rem; color: var(--vd-muted); text-decoration: underline; text-underline-offset: 2px; }
+.vd-linkbtn:hover { font-weight: 400; color: var(--vd-bad); }
+.vd-shareout { flex-basis: 100%; font: 300 .8rem var(--vd-mono); color: var(--vd-ok); }
+.vd-shareout input {
+  display: block; width: 100%; max-width: 36rem; margin-top: .3rem; padding: .3rem .5rem;
+  border: 1px solid var(--vd-line); border-radius: .375rem; background: transparent; color: var(--vd-ink);
+  font: 300 .8rem var(--vd-mono);
+}
+
+.vd .vd-rules {
+  list-style: none;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 1rem 1.5rem;
+  margin: 1.1rem 0 0;
+  font-size: .9rem;
+}
+.vd .vd-rules li { padding-left: .8rem; border-left: 2px solid var(--vd-accent); }
+.vd .vd-rules b { display: block; font-weight: 600; }
+.vd .vd-rules span { color: var(--vd-muted); }
+
+/* ---------- body: stage rail + stage ---------- */
+.vd-body { display: grid; grid-template-columns: 13.5rem minmax(0, 1fr); gap: 2rem; margin-top: 1.75rem; align-items: start; }
+.vd-rail {
+  display: flex; flex-direction: column; gap: 2px;
+  position: sticky; top: calc(var(--hextra-navbar-height, 3.5rem) + 1rem);
+  /* stay clear of the sticky blog footer */
+  max-height: calc(100vh - var(--hextra-navbar-height, 3.5rem) - var(--vd-footer-h, 0px) - 2rem);
+  overflow-y: auto; scrollbar-width: thin;
+}
+.vd-st {
+  display: grid;
+  grid-template-columns: 1.6rem 1fr auto;
+  gap: 1px .5rem;
+  align-items: center;
+  border: 0;
+  border-left: 2px solid transparent;
+  border-radius: 0 .375rem .375rem 0;
+  background: none;
+  padding: .45rem .6rem .45rem .7rem;
+  text-align: left;
+  color: var(--vd-muted);
+}
+.vd-st:hover { font-weight: 400; color: var(--vd-ink); background: var(--vd-accent-soft); }
+.vd-st.on { font-weight: 400; color: var(--vd-ink); border-left-color: var(--vd-accent); background: var(--vd-accent-soft); }
+.vd-st .n { grid-row: 1 / 3; font-size: .95rem; }
+.vd-st.on .n { color: var(--vd-accent); }
+.vd-st .t { font-size: .85rem; line-height: 1.3; }
+.vd-st .w { font-size: .7rem; color: var(--vd-muted); }
+.vd-st .p { font-size: .7rem; font-variant-numeric: tabular-nums; }
+.vd-st.full .p { color: var(--vd-ok); }
+.vd-st .m { grid-column: 2 / 4; height: 2px; border-radius: 1px; background: var(--vd-line); overflow: hidden; }
+.vd-st .m i { display: block; height: 100%; background: var(--vd-accent); }
+.vd-st.full .m i { background: var(--vd-ok); }
+
+.vd-main { display: flex; flex-direction: column; gap: 1.6rem; min-width: 0; }
+.vd-eyebrow { font-size: .75rem; color: var(--vd-accent); letter-spacing: .03em; text-transform: uppercase; }
+.vd .vd-stagehead h2 { margin-top: .2rem; font: 400 1.6rem/1.2 var(--vd-prose); letter-spacing: -.01em; color: var(--vd-ink); text-wrap: balance; }
+.vd .vd-goal { margin-top: .6rem; max-width: 68ch; }
+.vd .vd-h3 { font: 400 1rem var(--vd-mono); color: var(--vd-ink); }
+
+/* ---------- trainer card ---------- */
+.vd-trainer { border: 1px solid var(--vd-line); border-radius: .75rem; overflow: hidden; }
+.vd-tabs { display: flex; border-bottom: 1px solid var(--vd-line); overflow-x: auto; }
+.vd-tab {
+  flex: none; border: 0; border-bottom: 2px solid transparent; margin-bottom: -1px;
+  background: none; padding: .7rem 1rem; font-size: .85rem; color: var(--vd-muted);
+}
+.vd-tab:hover { font-weight: 400; color: var(--vd-ink); }
+.vd-tab.on { font-weight: 400; color: var(--vd-ink); border-bottom-color: var(--vd-accent); }
+.vd-tab span { margin-left: .4rem; font-size: .75rem; color: var(--vd-muted); }
+.vd-panel { padding: 1rem 1.1rem 1.1rem; display: flex; flex-direction: column; gap: .8rem; }
+.vd-thead { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: .6rem; }
+.vd-chips { display: flex; flex-wrap: wrap; gap: .35rem; }
+.vd-chip {
+  width: 1.85rem; height: 1.85rem; border: 1px solid var(--vd-line); border-radius: 50%;
+  background: none; font-size: .78rem; color: var(--vd-muted);
+}
+.vd-chip:hover { font-weight: 400; color: var(--vd-ink); }
+.vd-chip.done { border-color: var(--vd-ok); color: var(--vd-ok); }
+.vd-chip.on { font-weight: 400; background: var(--vd-accent-soft); border-color: var(--vd-accent); color: var(--vd-accent); }
+.vd-acts { display: flex; flex-wrap: wrap; gap: .5rem; }
+.vd .vd-tt { font: 600 1.05rem var(--vd-prose); }
+.vd .vd-td { margin-top: -.4rem; color: var(--vd-muted); max-width: 70ch; }
+
+.vd-work { display: grid; grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr); gap: .8rem; align-items: stretch; }
+.vd-work.single { grid-template-columns: minmax(0, 1fr); }
+.vd-pad {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  min-height: 11rem;
+  border-radius: .75rem;
+  background: var(--vd-ed-bg);
+  color: var(--vd-ed-ink);
+  outline: 2px solid transparent;
+  overflow: hidden;
+  cursor: text;
+}
+.vd-pad:focus, .vd-pad:focus-visible { outline: 2px solid var(--vd-cursor); outline-offset: 0; }
+.vd-veil {
+  position: absolute; right: .6rem; bottom: .3rem;
+  padding: .2rem .55rem; border: 1px solid var(--vd-line); border-radius: .375rem;
+  background: var(--vd-bg, transparent); color: var(--vd-accent);
+  font: 300 .75rem var(--vd-mono); pointer-events: none;
+}
+.vd-pad:not(:focus) .vd-cur { background: none; color: inherit; box-shadow: inset 0 0 0 1px var(--vd-cursor); }
+.vd-pad:focus .vd-veil { display: none; }
+.vd-pad:not(:focus) .vd-pos { visibility: hidden; }
+.vd-ed { flex: 1; padding: .8rem 0; overflow-x: auto; font: 400 .92rem/1.65 var(--vd-mono); font-variant-ligatures: none; }
+.vd-ln { display: flex; padding-right: 1rem; white-space: pre; }
+.vd-ln.on { background: var(--vd-ed-line); }
+.vd-no { flex: none; width: 2.6rem; padding-right: .9rem; text-align: right; color: var(--vd-ed-dim); user-select: none; }
+.vd-ln.on .vd-no { color: var(--vd-cursor); }
+.vd-sel { background: var(--vd-sel); }
+.vd-tgt { outline: 1.5px dashed var(--vd-cursor); outline-offset: -1px; border-radius: 2px; }
+.vd-cur { background: var(--vd-cursor); color: var(--vd-cursor-ink); border-radius: 1px; }
+.vd-cur.ins { background: none; color: inherit; box-shadow: inset 2px 0 0 var(--vd-cursor); }
+.vd-cur.dim { background: var(--vd-ed-dim); }
+.vd-status {
+  display: flex; align-items: center; gap: .9rem; min-height: 2rem; padding: .3rem .9rem;
+  border-top: 1px solid var(--vd-line); font-size: .76rem; color: var(--vd-ed-dim);
+}
+.vd-status.bad { box-shadow: inset 0 2px 0 var(--vd-bad); }
+.vd-md { font-weight: 400; color: var(--vd-accent); }
+.vd-md.i { color: var(--vd-ok); }
+.vd-md.v, .vd-md.V, .vd-md.B { color: var(--vd-vis); }
+.vd-rec { color: var(--vd-bad); }
+.vd-msg { color: var(--vd-gold); white-space: normal; }
+.vd-cmdl { color: var(--vd-ed-ink); }
+.vd-caret { display: inline-block; width: .55em; height: 1.05em; margin-left: 1px; vertical-align: text-bottom; background: var(--vd-cursor); }
+.vd-pend { margin-left: auto; color: var(--vd-cursor); }
+.vd-pos { font-variant-numeric: tabular-nums; }
+
+.vd-target { min-width: 0; padding: .75rem .9rem; border: 1px dashed var(--vd-line); border-radius: .75rem; }
+.vd-lbl { display: block; margin-bottom: .35rem; font-size: .72rem; letter-spacing: .03em; text-transform: uppercase; color: var(--vd-muted); }
+.vd .vd-target pre { overflow-x: auto; font: 400 .9rem/1.65 var(--vd-mono); font-variant-ligatures: none; background: none; }
+.vd-target .diff { color: var(--vd-accent); }
+.vd-target .same { color: var(--vd-muted); }
+.vd-log { display: flex; flex-wrap: wrap; align-items: center; gap: .4rem .9rem; min-height: 1.9rem; }
+.vd-log .vd-lbl { margin: 0; }
+.vd-typed { display: flex; flex-wrap: wrap; gap: 2px; }
+.vd-result {
+  display: flex; flex-wrap: wrap; align-items: center; gap: .4rem .6rem;
+  padding: .6rem .9rem; border-radius: .5rem; background: var(--vd-accent-soft);
+}
+.vd-result.ok b { color: var(--vd-ok); }
+.vd-result.gold b { color: var(--vd-gold); }
+.vd-next { margin-left: auto; font-size: .76rem; color: var(--vd-muted); }
+
+/* key drill */
+.vd-stats { display: flex; gap: 1.1rem; font-size: .8rem; color: var(--vd-muted); }
+.vd-stats b { font-weight: 400; color: var(--vd-ink); font-variant-numeric: tabular-nums; }
+.vd-dq { flex: 1; display: flex; flex-direction: column; align-items: flex-start; justify-content: center; gap: .7rem; min-height: 13rem; padding: 1.4rem 1.6rem; }
+.vd-dlbl { font-size: .72rem; letter-spacing: .03em; text-transform: uppercase; color: var(--vd-ed-dim); }
+.vd .vd-dprompt { max-width: 32ch; font: 400 clamp(1.1rem, 3.2cqi, 1.5rem)/1.3 var(--vd-prose); color: var(--vd-ed-ink); text-wrap: balance; }
+.vd-dtyped { display: flex; flex-wrap: wrap; align-items: center; gap: 3px; min-height: 2.3rem; font-size: 1.1rem; }
+.vd-ph { color: var(--vd-ed-dim); }
+.vd .vd-dnote { font-size: .88rem; color: var(--vd-muted); }
+.vd-dq.wrong { box-shadow: inset 3px 0 0 var(--vd-bad); }
+.vd-dq.right { box-shadow: inset 3px 0 0 var(--vd-ok); }
+.vd-dq.wrong .vd-dnote { color: var(--vd-bad); }
+
+/* ---------- cheat sheet ---------- */
+.vd-keys { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 2rem; margin-top: .6rem; }
+.vd-krow {
+  display: grid; grid-template-columns: 11rem minmax(0, 1fr); gap: .9rem; align-items: start;
+  padding: .5rem 0; border-bottom: 1px solid var(--vd-line);
+}
+.vd-kk { display: flex; flex-direction: column; align-items: flex-start; gap: .3rem; min-width: 0; }
+.vd-alt { display: flex; flex-wrap: wrap; gap: 3px 0; max-width: 100%; }
+.vd-alt.sep { gap: 3px .35rem; }
+.vd-kd { padding-top: .15em; font-size: .92rem; line-height: 1.45; color: var(--vd-muted); overflow-wrap: anywhere; }
+.vd-krow.got .vd-kd { color: var(--vd-ink); }
+.vd-krow.got .vd-kd::after { content: " ✓"; color: var(--vd-ok); }
+.vd-why { display: block; margin-top: .15rem; font-size: .74rem; line-height: 1.35; color: var(--vd-muted); }
+.vd-why::before { content: "· "; }
+.vd-since {
+  display: inline-block; margin-left: .35rem; padding: 0 .35rem; border-radius: .25rem;
+  background: var(--vd-accent-soft); color: var(--vd-accent);
+  font: 400 .7rem/1.5 var(--vd-mono); vertical-align: .1em;
+}
+.vd .vd-how ul { margin-top: .5rem; padding-left: 1.2rem; max-width: 72ch; list-style: disc; color: var(--vd-muted); }
+.vd .vd-how li { margin: .3rem 0; }
+.vd .vd-note { max-width: 72ch; font-size: .82rem; color: var(--vd-muted); }
+.vd-noscript { padding: 1rem; border: 1px dashed var(--vd-line); border-radius: .75rem; color: var(--vd-muted); }
+
+/* ---------- responsive by component width ---------- */
+/* Below 1000px (a docs column with sidebars, tablets) the stage list wraps into
+   rows of chips above the trainer, so every stage stays visible without scrolling. */
+@container (max-width: 1000px) {
+  .vd-body { grid-template-columns: minmax(0, 1fr); gap: 1.2rem; }
+  .vd-rail { position: static; max-height: none; flex-direction: row; flex-wrap: wrap; gap: .4rem; overflow: visible; }
+  .vd-st {
+    flex: none; display: inline-flex; align-items: baseline; gap: .45rem;
+    padding: .35rem .7rem; border: 1px solid var(--vd-line); border-radius: .5rem;
+  }
+  .vd-st.on { border-color: var(--vd-accent); }
+  .vd-st .n { font-size: .8rem; }
+  .vd-st .t { white-space: nowrap; font-size: .8rem; }
+  .vd-st .w, .vd-st .m, .vd-st > span:nth-child(5) { display: none; }
+}
+@container (max-width: 860px) {
+  .vd-keys { grid-template-columns: minmax(0, 1fr); }
+}
+@container (max-width: 680px) {
+  .vd .vd-rules { grid-template-columns: minmax(0, 1fr); gap: .6rem; }
+  .vd-work { grid-template-columns: minmax(0, 1fr); }
+}
+@container (max-width: 440px) {
+  .vd-krow { grid-template-columns: minmax(0, 1fr); gap: .2rem; }
+  .vd-panel { padding: .8rem; }
+  .vd-dq { padding: 1.1rem; }
+}
+@media (prefers-reduced-motion: reduce) { .vd * { transition: none !important; } }

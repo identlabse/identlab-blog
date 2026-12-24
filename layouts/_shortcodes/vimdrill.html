@@ -1,0 +1,26 @@
+{{- /*
+  vimdrill: Vim and Neovim key drills.  https://identlab.se/drills/vim/
+
+  Usage in a page:  {{< vimdrill >}}
+
+  Assets live in assets/vimdrill/. Hugo concatenates, minifies and fingerprints
+  them and loads them as same-origin files with SRI, so the page works under the
+  blog CSP (script-src 'self', no inline scripts, no eval, no network).
+  Source and tests: the vimdrill repository. Do not edit these files in the blog.
+*/ -}}
+{{- if .Page.Store.Get "vimdrill" }}{{ errorf "vimdrill: only one trainer per page (%s)" .Position }}{{ end -}}
+{{- .Page.Store.Set "vimdrill" true -}}
+
+{{- $css := resources.Get "vimdrill/vimdrill.css" | resources.Copy "css/vimdrill.css" | minify | fingerprint "sha384" -}}
+{{- $parts := slice
+      (resources.Get "vimdrill/engine.js")
+      (resources.Get "vimdrill/data.js")
+      (resources.Get "vimdrill/ui.js")
+      (resources.Get "vimdrill/app.js") -}}
+{{- $js := $parts | resources.Concat "js/vimdrill.js" | minify | fingerprint "sha384" -}}
+
+<link rel="stylesheet" href="{{ $css.RelPermalink }}" integrity="{{ $css.Data.Integrity }}" crossorigin="anonymous">
+<div class="vd not-prose" id="vimdrill" data-share-url="{{ .Page.Permalink }}">
+  <noscript><p class="vd-noscript">The trainer needs JavaScript.</p></noscript>
+</div>
+<script src="{{ $js.RelPermalink }}" integrity="{{ $js.Data.Integrity }}" crossorigin="anonymous" defer></script>
