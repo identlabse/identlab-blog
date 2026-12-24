@@ -249,6 +249,20 @@ img[alt="avatar"] {
   border: 1px solid rgba(236, 236, 236, 0.12);
 }
 
+/* ==================================================================
+   Navbar icons (theme toggle, GitHub, RSS) default to 24px — noticeably
+   bigger than the menu text (whose capital letters are ~0.73em tall). Bring
+   all three down to about the menu's capital-letter height, together, so the
+   navbar stays consistent. One knob: change 0.9em (≈ cap height). Reference:
+   0.75em ≈ exact "W" cap-height, 1em ≈ the menu text size.
+   ================================================================== */
+.hextra-theme-toggle svg,
+.hextra-nav-container nav a[title="GitHub"] svg,
+.hextra-nav-container nav a[title="RSS"] svg {
+  height: 0.9em;
+  width: 0.9em;
+}
+
 /* ---- Code → JetBrains Mono, no programming ligatures (exact bytes) ---- */
 .hextra-code-block,
 .content :where(pre, code) {
