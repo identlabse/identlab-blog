@@ -212,6 +212,25 @@ footer.hextra-footer {
   display: block;
 }
 
+/* ==================================================================
+   Hextra 0.13.0 sidebar off-by-one at exactly 768px.
+   The theme's mobile sidebar overlay (position:fixed; width:100%; z-index)
+   is driven by max-width:48rem rules (<=768px, INCLUSIVE of 768), while the
+   off-screen "hide" transform resolves to < 768px (EXCLUSIVE of 768). So at
+   exactly 768px the overlay shows AND is not hidden -> the sidebar covers the
+   whole page on every docs page. Re-assert the desktop sidebar at >= 768px.
+   This block is concatenated after the theme CSS, so at the 768px boundary it
+   wins over the conflicting max-width:48rem rule (equal specificity, later).
+   ================================================================== */
+@media (min-width: 768px) {
+  .hextra-sidebar-container {
+    position: sticky;                   /* not a fixed full-page overlay */
+    width: 16rem;                       /* matches md:w-64 */
+    top: var(--hextra-navbar-height);   /* matches md:top-[navbar] */
+    transform: none;                    /* never translated off-screen here */
+  }
+}
+
 /* ---- Code → JetBrains Mono, no programming ligatures (exact bytes) ---- */
 .hextra-code-block,
 .content :where(pre, code) {
