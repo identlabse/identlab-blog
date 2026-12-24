@@ -189,20 +189,16 @@ footer.hextra-footer {
 }
 
 /* ==================================================================
-   Code-block "Copy" button: the theme sizes the icon wrapper (h-4 w-4) but
-   not the injected <svg>, so with inline layout the glyph sits on the text
-   baseline and the pointer/hit area only covers part of the button. Make the
-   button (and icon wrappers) flex-centred and size the svg explicitly, so the
-   whole button is a clean, clickable target with a pointer cursor throughout.
+   Code-block "Copy" button. The theme sizes the icon wrapper (h-4 w-4) but
+   not the injected <svg>; flex-centre the button and size the svg so the icon
+   sits centred in a clean, fully clickable box.
+   IMPORTANT: do NOT set `display` on the icon WRAPPERS. The theme keeps
+   .hextra-success-icon as `hidden` and only switches it to `block` when the
+   button gains `.copied` (after a copy). Forcing display on the wrapper beats
+   that `hidden` and makes the success checkmark show permanently.
    ================================================================== */
 .hextra-code-copy-btn {
   display: inline-flex;
-  align-items: center;
-  justify-content: center;
-}
-.hextra-code-copy-btn .hextra-copy-icon,
-.hextra-code-copy-btn .hextra-success-icon {
-  display: flex;
   align-items: center;
   justify-content: center;
 }
