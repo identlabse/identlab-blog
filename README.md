@@ -7,16 +7,21 @@ Markdown source for my blog <https://identlab.se>.
 ```
 content/
 ├── _index.md                 ← home page (hero)
-├── writeups/                 ← navbar "Writeups" — CTF / lab writeups
-│   ├── breachlab/            ← a platform        (left-menu level 1)
+├── writeups/                  ← navbar "Writeups" — CTF / lab writeups.
+│   │                             A writeup is a leaf bundle (index.md + its assets);
+│   │                             how deep it sits mirrors how the CTF is organised:
+│   ├── <standalone-ctf>/      ← a single challenge, or one pipeline of tasks —
+│   │   └── index.md           ←   the folder itself is the writeup
+│   ├── <multi-level-ctf>/     ← a CTF with several levels —
 │   │   ├── _index.md
-│   │   ├── pwn/              ← a track           (level 2)
-│   │   │   ├── _index.md
-│   │   │   ├── 02-ret2win/   ← a level writeup   (level 3 — a leaf bundle)
-│   │   │   │   └── index.md
-│   │   │   └── … 03-canary-bypass/
-│   │   └── web/
-│   └── hackthebox/
+│   │   └── <level>/           ←   each solved level is a writeup
+│   │       └── index.md
+│   └── <tracked-ctf>/         ← a CTF split into tracks, levels inside each track —
+│       ├── _index.md
+│       └── <track>/
+│           ├── _index.md
+│           └── <level>/       ←   each solved level is a writeup
+│               └── index.md
 ├── engagements/              ← navbar "Engagements" — pentest reports
 │   └── 2026-10-acme-external/ ← one report (leaf bundle: index.md + scripts/)
 ├── misc/                     ← navbar "Misc" — essays by topic
@@ -32,6 +37,11 @@ content/
 ├── all/                      ← navbar "All" — every post, newest first
 └── about/                    ← navbar "About"
 ```
+
+This tree is **conceptual**, not a fixed layout: `<…>` are placeholders. The rule is
+that `_index.md` marks a grouping folder (a CTF, or a track) and `index.md` marks a
+writeup — the leaf bundle you actually read. A single writeup may walk through a whole
+pipeline of tasks; that stays inside its one folder and never adds a tree level.
 
 Order writeups and tracks with `weight:` in the front matter (lower sorts first);
 leave `weight` off dated essays in `misc/` and they sort newest-first automatically.
@@ -49,7 +59,7 @@ Everything in the folder is published next to the page, so a **relative** link
 just works:
 
 ```
-writeups/breachlab/pwn/
+writeups/<ctf>/<track>/
 ├── _shared/common-paths.txt     ← shared by the whole track
 └── 01-warmup/
     ├── index.md                 ← [solve.py](solve.py) · ![](img/shot.png)
