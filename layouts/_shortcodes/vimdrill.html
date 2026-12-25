@@ -8,8 +8,15 @@
   blog CSP (script-src 'self', no inline scripts, no eval, no network).
   Source and tests: the vimdrill repository. Do not edit these files in the blog.
 */ -}}
-{{- if .Page.Store.Get "vimdrill" }}{{ errorf "vimdrill: only one trainer per page (%s)" .Position }}{{ end -}}
-{{- .Page.Store.Set "vimdrill" true -}}
+{{- /* One trainer per page. The guard keeps the position of the first call, not a
+       flag: .Page.Store survives hugo server rebuilds, so a re-render of the same
+       call must not count as a second trainer. */ -}}
+{{- $pos := printf "%v" .Position -}}
+{{- with .Page.Store.Get "vimdrill" -}}
+  {{- if ne . $pos }}{{ errorf "vimdrill: only one trainer per page (%s)" $pos }}{{ end -}}
+{{- else -}}
+  {{- .Page.Store.Set "vimdrill" $pos -}}
+{{- end -}}
 
 {{- $css := resources.Get "vimdrill/vimdrill.css" | resources.Copy "css/vimdrill.css" | minify | fingerprint "sha384" -}}
 {{- $parts := slice
