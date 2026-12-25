@@ -294,7 +294,10 @@
     const x = keyTok(e, !!sh.S.is); if (!x) return;
     e.preventDefault();
     if (x === 'esc') return renderPanel(true);
+    const ends = sh.S.ends;
     sh.feed(x); typed.push(x);
+    const again = retry(sh, task, ends);
+    if (again) { sh = again; typed = []; sh.S.msg = t('retry'); return renderPanel(true); }
     if (goalMet(sh, task.goal)) {
       solved = true;
       const b = store.tasks[task.id]; store.tasks[task.id] = b ? Math.min(b, typed.length) : typed.length; save();

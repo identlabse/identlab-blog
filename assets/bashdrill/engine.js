@@ -156,7 +156,7 @@ function createShell(line0, opts) {
     hist: (opts.hist || []).slice(), hpos: 0, edits: {},
     ring: [], ringAt: 0, undo: [], out: [], ran: [], argv: [],
     arg: null, argNeg: false, argDigits: false, pre: '', pend: '', is: null, lastIs: '',
-    msg: '', bell: false, macro: null, rec: null
+    msg: '', bell: false, macro: null, rec: null, ends: 0
   };
   S.hpos = S.hist.length;
   const files = opts.files || [], cmds = (opts.cmds || []).slice().sort();
@@ -222,15 +222,17 @@ function createShell(line0, opts) {
     const e = S.edits[i]; S.hpos = i; setLine(entry(i), p); S.undo = e ? e.undo : [];
   }
   function pushHist(l) { if (l.trim()) S.hist.push(l); }
-  function newPrompt() { S.edits = {}; S.hpos = S.hist.length; S.undo = []; S.mark = 0; setLine('', 0); }
+  // ends counts the lines finished by Enter, Ctrl-C, Ctrl-O or Alt-#
+  function newPrompt() { S.ends++; S.edits = {}; S.hpos = S.hist.length; S.undo = []; S.mark = 0; setLine('', 0); }
   function accept() {
-    const typed = S.line;
+    const typed = S.line; let lookOnly = false; // !cmd:p only prints and stores the command
     S.out.push({ p: typed });
     if (typed.trim()) {
       const x = expandHistory(typed, S.hist);
       if (x.error) { S.out.push({ t: 'bash: ' + x.error, err: true }); newPrompt(); return false; }
       if (x.changed) S.out.push({ t: x.text });
       pushHist(x.text);
+      lookOnly = !!x.print;
       if (!x.print) {
         const a = expandCommand(x.text);
         S.ran.push(x.text); S.argv.push(a);
@@ -238,7 +240,7 @@ function createShell(line0, opts) {
       }
     }
     if (S.out.length > 60) S.out.splice(0, S.out.length - 60);
-    newPrompt(); return true;
+    newPrompt(); if (lookOnly) S.ends--; return true;
   }
 
   /* incremental search: same walk as readline's isearch.c */
@@ -503,4 +505,23 @@ function goalMet(sh, goal) {
   return true;
 }
 
-if (typeof module !== 'undefined') module.exports = { tokenize, parseLine, historyWords, expandHistory, expandBraces, expandCommand, createShell, goalMet, CARET };
+// A finished line that did not solve the task would leave it without its starting line,
+// history or undo. Returns a fresh shell for the task (the screen is kept), or null when
+// the current one can go on: no line was finished, the task is solved, or the commands
+// run so far are the beginning of the expected sequence.
+function retry(sh, task, endsBefore) {
+  const S = sh.S, g = task.goal;
+  if (S.ends === endsBefore || goalMet(sh, g)) return null;
+  const want = g.ran || g.argv, have = g.ran ? S.ran : S.argv;
+  if (want) {
+    let begun = 0;
+    for (let k = 1; k <= Math.min(want.length, have.length); k++) if (want.slice(0, k).every((x, i) => x === have[have.length - k + i])) begun = k;
+    // the line that is still expected must be there to paste
+    if (begun && (g.line === undefined || S.ring.includes(parseLine(g.line).line))) return null;
+  }
+  const next = createShell(task.line, task);
+  next.S.out = S.out;
+  return next;
+}
+
+if (typeof module !== 'undefined') module.exports = { tokenize, parseLine, historyWords, expandHistory, expandBraces, expandCommand, createShell, goalMet, retry, CARET };

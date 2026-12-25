@@ -15,6 +15,7 @@ const UI = {
   clean: 'Clean.', ok: 'Done.', score: (n, p) => `Keystrokes: ${n}, reference: ${p}.`, shorter: 'A shorter way:', refWay: 'Reference:',
   nextTask: 'Enter: next task', toDrill: 'Enter: go to the key drills',
   pressed: (n, p) => `${n} pressed · reference ${p}`, best: (b) => ` · best ${b}`, solution: 'Solution:',
+  retry: 'Not the goal yet. The task is back at its start.',
   restart: 'Restart', showSol: 'Show solution', hideSol: 'Hide solution', veil: 'click here and type',
   ariaEd: 'Task terminal. Shift-Tab leaves it.', ariaDrill: 'Key drill. Shift-Tab leaves it.',
   mode: 'emacs mode', modeSearch: 'searching', modeRec: 'recording macro', modeQuote: 'next key: literal', modeFind: 'next key: find it', lastCut: (s) => `last cut: ${s}`,
