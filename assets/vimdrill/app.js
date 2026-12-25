@@ -11,7 +11,7 @@
   const $$ = (s) => root.querySelectorAll(s);
 
   const esc = (s) => String(s).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
-  const toks = (s) => tokenize(s).map((x) => (x === '<lt>' ? '<' : x));
+  const toks = drillToks;
   const KEY_NAMES = { '<Esc>': 'Esc', '<CR>': 'Enter', '<BS>': '⌫', ' ': '␣' };
   const keyName = (x) => KEY_NAMES[x] || (/^<C-(.+)>$/.test(x) ? 'Ctrl-' + x.slice(3, -1) : x);
   const k1 = (x) => `<kbd${x.length > 1 ? ' class="wide"' : ''}>${esc(keyName(x))}</kbd>`;
@@ -263,13 +263,13 @@
     const x = keyTok(e, false); if (!x) return;
     e.preventDefault(); d.flash = '';
     const c = d.q[0];
-    const prefix = (ty) => c.alts.some((a) => ty.length <= a.length && ty.every((y, i) => y === a[i]));
-    if (x === '<BS>' && !prefix(d.typed.concat(x))) { d.typed.pop(); return renderPanel(true); }
+    if (x === '<BS>' && drillMatch(c.alts, d.typed.concat(x)) === 'wrong') { d.typed.pop(); return renderPanel(true); }
     d.typed.push(x);
-    if (!prefix(d.typed)) {
+    const m = drillMatch(c.alts, d.typed);
+    if (m === 'wrong') {
       if (d.first) { d.miss++; d.streak = 0; }
       d.first = false; d.fix = true; d.typed = []; d.flash = 'wrong';
-    } else if (c.alts.some((a) => a.length === d.typed.length)) {
+    } else if (m === 'done') {
       d.q.shift();
       if (d.first) { d.ok++; d.streak++; store.cards[c.id] = 1; save(); renderRail(); renderTabs(); renderStage(); }
       else d.q.splice(Math.min(3, d.q.length), 0, c);

@@ -1348,4 +1348,13 @@ function createVim(text, cur, opts) {
   if (opts.pre) { S.replay++; for (const t of tokenize(opts.pre)) feed(t); S.replay--; S.last = null; S.msg = ''; S.undo = []; S.redo = []; }
   return { S, feed, sel, idle };
 }
-if (typeof module !== 'undefined') module.exports = { createVim, tokenize, vimToJs };
+/* Key drills. An answer is complete only when the typed keys equal one alternative in
+   full; a prefix of a longer alternative is still in progress, even when it has the
+   length of another alternative (":w" on a card with ":wq<CR>" and "ZZ"). */
+function drillToks(s) { return tokenize(s).map((x) => (x === '<lt>' ? '<' : x)); }
+function drillMatch(alts, typed) {
+  const starts = (a) => typed.length <= a.length && typed.every((y, i) => y === a[i]);
+  if (alts.some((a) => a.length === typed.length && starts(a))) return 'done';
+  return alts.some(starts) ? 'more' : 'wrong';
+}
+if (typeof module !== 'undefined') module.exports = { createVim, tokenize, vimToJs, drillToks, drillMatch };
