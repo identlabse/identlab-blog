@@ -226,6 +226,10 @@ separate deployment repo.
   (otherwise it still shows in the sidebar on top-level pages like About). It then
   stays reachable by URL; delete the folder to remove it entirely. Restore =
   reverse both. (Roadmap is the live example.)
+- **Engagements**: never publish anything under an NDA or before an agreed
+  disclosure date. Scrub non-public scope, credentials and client identifiers
+  before committing; data that is already public (an open challenge's scope and
+  hosts, say) can stay as-is.
 - **Tags**: lowercase; they render on the page, `/tags`, and in `/all`.
 - **Version note**: shortcodes above are for Hextra **v0.13.0** (vendored). On a
   theme bump, re-verify against the new source — see `THEME-OVERRIDES.md` in the
