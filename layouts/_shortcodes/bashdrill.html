@@ -1,0 +1,26 @@
+{{- /*
+  bashdrill: Bash and readline key drills.  https://identlab.se/drills/bash/
+
+  Usage in a page:  {{< bashdrill >}}
+
+  Assets live in assets/bashdrill/. Hugo concatenates, minifies and fingerprints
+  them and loads them as same-origin files with SRI, so the page works under the
+  blog CSP (script-src 'self', no inline scripts, no eval, no network).
+  Source and tests: the bashdrill repository. Do not edit these files in the blog.
+*/ -}}
+{{- if .Page.Store.Get "bashdrill" }}{{ errorf "bashdrill: only one trainer per page (%s)" .Position }}{{ end -}}
+{{- .Page.Store.Set "bashdrill" true -}}
+
+{{- $css := resources.Get "bashdrill/bashdrill.css" | resources.Copy "css/bashdrill.css" | minify | fingerprint "sha384" -}}
+{{- $parts := slice
+      (resources.Get "bashdrill/engine.js")
+      (resources.Get "bashdrill/data.js")
+      (resources.Get "bashdrill/ui.js")
+      (resources.Get "bashdrill/app.js") -}}
+{{- $js := $parts | resources.Concat "js/bashdrill.js" | minify | fingerprint "sha384" -}}
+
+<link rel="stylesheet" href="{{ $css.RelPermalink }}" integrity="{{ $css.Data.Integrity }}" crossorigin="anonymous">
+<div class="bd not-prose" id="bashdrill" data-share-url="{{ .Page.Permalink }}">
+  <noscript><p class="bd-noscript">The trainer needs JavaScript.</p></noscript>
+</div>
+<script src="{{ $js.RelPermalink }}" integrity="{{ $js.Data.Integrity }}" crossorigin="anonymous" defer></script>
