@@ -93,7 +93,7 @@ const STAGES = [
       { k: ['%'], d: 'to the matching bracket' },
       { k: ['<C-d>'], d: 'scroll half a screen down', why: 'view' },
       { k: ['<C-u>'], d: 'scroll half a screen up', why: 'view' },
-      { k: ['zz'], show: 'zz zt zb', d: 'put the cursor line in the centre, top or bottom of the screen', q: 'Centre the cursor line on screen', why: 'view' },
+      { k: ['zz'], show: 'zz zt zb', d: 'put the cursor line in the center, top or bottom of the screen', q: 'Center the cursor line on screen', why: 'view' },
       { k: ['H'], show: 'H M L', d: 'top, middle and bottom of the screen', q: 'Cursor to the top line of the screen' },
       { k: ['/foo<CR>'], show: '/text', d: 'search forward', q: 'Search forward for foo' },
       { k: ['?foo<CR>'], show: '?text', d: 'search backward', q: 'Search backward for foo' },

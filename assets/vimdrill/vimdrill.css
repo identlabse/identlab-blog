@@ -1,5 +1,5 @@
 /* vimdrill — component styles for the identlab blog (Hugo + Hextra).
-   Everything is scoped under .vd. Colours come from the Hextra theme
+   Everything is scoped under .vd. Colors come from the Hextra theme
    (--hx-color-*), fonts from the blog's custom.css (--idlab-font-*), so the
    trainer follows the site palette and the light/dark toggle (.dark on <html>).
    Layout adapts to the width of the component (container queries), not the
@@ -103,7 +103,7 @@
 .vd-meter i { display: block; height: 100%; background: var(--vd-accent); transition: width .3s; }
 .vd-tools { display: flex; flex-wrap: wrap; align-items: center; gap: .6rem; }
 /* Buttons use the blog class .idlab-btn (lowercase, symmetric 12/24 px padding,
-   muted-blue callout colours). The fallback below has the specificity of a bare
+   muted-blue callout colors). The fallback below has the specificity of a bare
    element selector, so the blog's own .idlab-btn always wins inside the blog,
    and outside it the trainer still looks the same. Only layout lives on .vd-btn. */
 button:where(.vd .idlab-btn) {
