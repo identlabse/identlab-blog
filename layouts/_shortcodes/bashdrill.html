@@ -8,8 +8,14 @@
   blog CSP (script-src 'self', no inline scripts, no eval, no network).
   Source and tests: the bashdrill repository. Do not edit these files in the blog.
 */ -}}
-{{- if .Page.Store.Get "bashdrill" }}{{ errorf "bashdrill: only one trainer per page (%s)" .Position }}{{ end -}}
-{{- .Page.Store.Set "bashdrill" true -}}
+{{- /* One trainer per page. .Page.Store survives hugo server rebuilds, so it keeps the
+  position of the call: the same call rendered again is fine, a second one is an error. */ -}}
+{{- $pos := printf "%v" .Position -}}
+{{- with .Page.Store.Get "bashdrill" -}}
+  {{- if ne . $pos }}{{ errorf "bashdrill: only one trainer per page (%s)" $pos }}{{ end -}}
+{{- else -}}
+  {{- .Page.Store.Set "bashdrill" $pos -}}
+{{- end -}}
 
 {{- $css := resources.Get "bashdrill/bashdrill.css" | resources.Copy "css/bashdrill.css" | minify | fingerprint "sha384" -}}
 {{- $parts := slice
