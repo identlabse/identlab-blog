@@ -26,7 +26,7 @@ I fuzzed the virtual hosts with a small script:
 The final payload:
 
 {{< callout type="warning" >}}
-Only run these against targets you are authorised to test.
+Only run these against targets you are authorized to test.
 {{< /callout >}}
 
 ```python

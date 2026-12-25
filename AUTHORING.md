@@ -113,11 +113,11 @@ the `{{</* … */>}}` form; a few that contain **Markdown** in their body use th
 
 ### Callouts & collapsibles
 
-**`callout`** — a coloured note box. Paired (has a body).
+**`callout`** — a colored note box. Paired (has a body).
 `type`: `info` | `warning` | `error` | `important` | default. Also `emoji`, `icon`.
 ```markdown
 {{</* callout type="warning" */>}}
-Only run these against targets you are authorised to test.
+Only run these against targets you are authorized to test.
 {{</* /callout */>}}
 ```
 
@@ -201,12 +201,12 @@ remote images, `thumb`, `span`).
 
 **`include`** — inline another content file. `{{%/* … */%}}` form, positional path.
 
-### Home-page hero (customised)
+### Home-page hero (customized)
 
 `hextra/hero-headline`, `hextra/hero-subtitle`, `hextra/hero-button`,
 `hextra/hero-badge`, `hextra/hero-container`, `hextra/hero-section` — used in
 `content/_index.md`. **We override** headline/subtitle/button (lowercase bracket-free
-button, TLS-style colour, line spacing) — see `THEME-OVERRIDES.md` in the blog's
+button, TLS-style color, line spacing) — see `THEME-OVERRIDES.md` in the blog's
 separate deployment repo.
 
 ---

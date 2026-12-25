@@ -9,7 +9,7 @@ content/
 ├── _index.md                 ← home page (hero)
 ├── writeups/                  ← navbar "Writeups" — CTF / lab writeups.
 │   │                             A writeup is a leaf bundle (index.md + its assets);
-│   │                             how deep it sits mirrors how the CTF is organised:
+│   │                             how deep it sits mirrors how the CTF is organized:
 │   ├── <standalone-ctf>/      ← a single challenge, or one pipeline of tasks —
 │   │   └── index.md           ←   the folder itself is the writeup
 │   ├── <multi-level-ctf>/     ← a CTF with several levels —

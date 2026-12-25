@@ -15,7 +15,7 @@ Where this project is going — skills, topics and milestones I'm working toward
 - Heap internals write-ups
 
 ## Next
-- Real-world engagement notes (sanitised)
+- Real-world engagement notes (sanitized)
 - Kernel exploitation series
 
 ## Later

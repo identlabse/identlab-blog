@@ -24,7 +24,7 @@ material would be incomplete and of little educational value.
   explicit authorization** from the owner of the target system (for example, a
   client who engaged the author for a penetration test, or a CTF/wargame
   platform that permits publication).
-- Where an engagement involved a third party, it has been **sanitised**: client
+- Where an engagement involved a third party, it has been **sanitized**: client
   names, hostnames, IP addresses, credentials and other identifying data are
   redacted or replaced.
 - **Written permission to publish** was obtained from the relevant parties

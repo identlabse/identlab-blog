@@ -5,4 +5,4 @@ sidebar:
   open: true
 ---
 
-Writeups for **BreachLab.org**, organised by track. Pick a track to see its levels.
+Writeups for **BreachLab.org**, organized by track. Pick a track to see its levels.
