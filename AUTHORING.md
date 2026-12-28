@@ -41,6 +41,7 @@ Fields used on this site:
 | `draft` | bool | `true` hides the page from production builds (visible only with `hugo server -D`). |
 | `aliases` | list | Old URLs that should redirect here (e.g. after a rename). |
 | `sidebar` | map | `open: true` expands this branch in the left tree by default; `exclude: true` hides the page from the sidebar. |
+| `excludeSearch` | bool | `true` keeps the page out of the site search index (it still builds and is reachable by URL). |
 | `toc` | bool | `false` hides the right-hand table of contents (e.g. `about`). |
 | `soundtrack` | map | Custom: the "best read to" callout under the H1. See §1.1. |
 | `dateFormat` | string | Custom: override the date format for this page (Go layout, e.g. `"2006-01-02"`). |
@@ -220,12 +221,14 @@ separate deployment repo.
   it among sibling sections; pages' `weight` orders them inside it (§2).
 - **Nav**: top menu lives in `hugo.yaml` (`menu.main`). Roadmap is currently
   hidden; Drills is a landing stub.
-- **Hiding a section**: the navbar and the left sidebar are built **separately**,
-  so hiding a whole section takes two places — comment its `menu.main` entry in
-  `hugo.yaml` **and** add `sidebar: { exclude: true }` to its `_index.md`
-  (otherwise it still shows in the sidebar on top-level pages like About). It then
-  stays reachable by URL; delete the folder to remove it entirely. Restore =
-  reverse both. (Roadmap is the live example.)
+- **Hiding a section**: the navbar, the left sidebar and the search index are built
+  **separately**, so hiding a whole section takes three places — comment its
+  `menu.main` entry in `hugo.yaml`, add `sidebar: { exclude: true }` to its
+  `_index.md` (otherwise it still shows in the sidebar on top-level pages like
+  About), **and** add `excludeSearch: true` (otherwise it still turns up in site
+  search). It then stays reachable by URL; delete the folder to remove it entirely.
+  Restore = reverse all three. (Roadmap is the live example.) Add `noindex: true`
+  too if it should also stay out of external search engines.
 - **Engagements**: never publish anything under an NDA or before an agreed
   disclosure date. Scrub non-public scope, credentials and client identifiers
   before committing; data that is already public (an open challenge's scope and
