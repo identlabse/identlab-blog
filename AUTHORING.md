@@ -227,8 +227,10 @@ separate deployment repo.
   `_index.md` (otherwise it still shows in the sidebar on top-level pages like
   About), **and** add `excludeSearch: true` (otherwise it still turns up in site
   search). It then stays reachable by URL; delete the folder to remove it entirely.
-  Restore = reverse all three. (Roadmap is the live example.) Add `noindex: true`
-  too if it should also stay out of external search engines.
+  Restore = reverse all three. (Roadmap is the live example.) To hide it from
+  outsiders too, add `noindex: true` (keeps it out of search engines) and
+  `sitemap: { disable: true }` (drops its `<loc>` from `sitemap.xml`, which
+  `robots.txt` points at) — Roadmap uses both.
 - **Engagements**: never publish anything under an NDA or before an agreed
   disclosure date. Scrub non-public scope, credentials and client identifiers
   before committing; data that is already public (an open challenge's scope and

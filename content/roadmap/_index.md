@@ -1,12 +1,15 @@
 ---
 title: Roadmap
 weight: 5
-# Temporarily hidden: excluded from the left sidebar and from site search (the
-# navbar entry is also commented out in hugo.yaml). The section still builds and
-# is reachable by URL.
-# To restore: remove `excludeSearch` and `sidebar.exclude` here AND uncomment the
-# Roadmap menu entry in hugo.yaml.
+# Temporarily hidden: kept out of the left sidebar, the navbar (its menu entry is
+# commented out in hugo.yaml), site search, the XML sitemap, and search-engine
+# indexing. The section still builds and is reachable by its URL.
+# To restore: remove `excludeSearch`, `noindex`, `sitemap.disable` and
+# `sidebar.exclude` here AND uncomment the Roadmap menu entry in hugo.yaml.
 excludeSearch: true
+noindex: true
+sitemap:
+  disable: true
 sidebar:
   exclude: true
 ---
