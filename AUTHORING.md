@@ -210,6 +210,14 @@ remote images, `thumb`, `span`).
 button, TLS-style color, line spacing) — see `THEME-OVERRIDES.md` in the blog's
 separate deployment repo.
 
+**Headline taglines.** Write one tagline per line inside `{{< hextra/hero-headline >}}`
+in `content/_index.md` — plain text, one line each, no markdown and no trailing
+punctuation needed. The override tiers every line automatically: the **first word**
+is the accent (solid colour) and the **rest** fades out toward the end of the line,
+into the page background (horizontal with a slight upward tilt). The accent colours,
+the fade start, angle and how close it gets to the background live in
+`assets/css/custom.css` under `.idlab-h-acc` / `.idlab-h-rest`, per theme.
+
 ---
 
 ## 4. Conventions on this site
