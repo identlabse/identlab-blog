@@ -205,6 +205,31 @@ footer.hextra-footer {
   margin-bottom: 2rem;     /* gap down to the button */
 }
 
+/* ------------------------------------------------------------------
+   Hero headline tiers (markup from the hero-headline shortcode override).
+     • .idlab-h-acc  — the first word of each line: accent, SOLID colour.
+     • .idlab-h-rest — the remainder: holds, then fades into the page
+       background toward the END of the line (~80deg: horizontal with a
+       slight upward tilt). Fade target ≈ the theme background.
+   Tunables: the 40% stop = where fading begins; the final colour = how
+   close it gets to the background; the angle = the tilt.
+   ------------------------------------------------------------------ */
+.idlab-hero-headline .idlab-h-acc  { color: #0b0b0c; }   /* light: near-black */
+.dark .idlab-hero-headline .idlab-h-acc { color: #ffffff; } /* dark: white */
+
+.idlab-hero-headline .idlab-h-rest {
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  -webkit-text-fill-color: transparent;
+  /* light theme: dark text → fades into the #fff background */
+  background-image: linear-gradient(80deg, #3c424b 0%, #3c424b 40%, #fbfbfb 100%);
+}
+.dark .idlab-hero-headline .idlab-h-rest {
+  /* dark theme: light text → fades into the #111 background */
+  background-image: linear-gradient(80deg, #c4cad3 0%, #c4cad3 40%, #141414 100%);
+}
+
 /* ==================================================================
    Code-block "Copy" button. The theme sizes the icon wrapper (h-4 w-4) but
    not the injected <svg>; flex-centre the button and size the svg so the icon

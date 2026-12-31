@@ -1,15 +1,35 @@
 {{- /*
   Project override of Hextra's hero-headline.
-  Same as upstream, but drop `hx:leading-none` and add `idlab-hero-headline`
-  so line-height and the gap to the subtitle are controlled in custom.css
-  (the headline can span several lines, which need breathing room).
+
+  Differences from upstream:
+    • adds `idlab-hero-headline` and drops `hx:leading-none` so line-height and
+      the gap to the subtitle are controlled in custom.css (the headline spans
+      several lines);
+    • drops the theme's horizontal text gradient on the <h1> and instead tiers
+      each line: the FIRST word is the accent (solid colour) and the remainder
+      is wrapped so it can fade out toward the end (styled in custom.css,
+      `.idlab-h-acc` / `.idlab-h-rest`).
+
+  The inner text is treated as plain lines (one tagline per line), not markdown —
+  the hero is fixed copy. Word text is auto-escaped by html/template.
 
   @param {string} style The style of the headline.
 */ -}}
 
 {{- $style := .Get "style" -}}
+{{- $lines := split (.Inner | strings.TrimSpace) "\n" -}}
 
 {{- /* Keep the opening tag on one line: when nested, a lone ">" is parsed as a blockquote marker. */ -}}
-<h1 class="idlab-hero-headline not-prose hx:text-4xl hx:font-bold hx:tracking-tighter hx:md:text-5xl hx:py-2 hx:bg-clip-text hx:text-transparent hx:bg-gradient-to-r hx:from-gray-900 hx:to-gray-600 hx:dark:from-gray-100 hx:dark:to-gray-400"{{ with $style }} style="{{ . | safeCSS }}"{{ end }}>
-  {{ .Inner | markdownify }}
+<h1 class="idlab-hero-headline not-prose hx:text-4xl hx:font-bold hx:tracking-tighter hx:md:text-5xl hx:py-2"{{ with $style }} style="{{ . | safeCSS }}"{{ end }}>
+  {{- range $i, $line := $lines -}}
+    {{- $clean := strings.TrimSpace $line -}}
+    {{- if $clean -}}
+      {{- if $i }}<br>{{ end -}}
+      {{- $words := split $clean " " -}}
+      {{- $first := index $words 0 -}}
+      {{- $rest := "" -}}
+      {{- if gt (len $words) 1 }}{{ $rest = delimit (after 1 $words) " " }}{{ end -}}
+      <span class="idlab-h-acc">{{ $first }}</span>{{ with $rest }} <span class="idlab-h-rest">{{ . }}</span>{{ end -}}
+    {{- end -}}
+  {{- end -}}
 </h1>
